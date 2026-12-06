@@ -9,7 +9,7 @@
 // Setup guide, updates and help: https://github.com/jach00lczyk/sudoku-adventure-scriptable
 // You don't need to edit anything in this file – run it and follow the setup.
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const REPO = "jach00lczyk/sudoku-adventure-scriptable";
 const BRANCH = "main";
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
@@ -345,14 +345,14 @@ async function pickNew(skipRow) {
       header();
       spacer(110);
       text("🎉  All done!", { height: 40, font: Font.boldSystemFont(22), color: C.text, center: true });
-      text("New puzzles will show up as soon as they're released.", { height: 30, center: true });
+      text("Every puzzle is solved. New ones will show up as soon as they're released.", { height: 30, center: true });
       spacer(20);
       settingsButton();
       closeButton();
     });
     return;
   }
-  candidate = res.puzzle;
+  candidate = { ...res.puzzle, retry: !!res.retry };
   candidateImg = loadSettings().thumbnails ? undefined : null;
   showPick(candidate);
   if (candidateImg === undefined) {
@@ -364,9 +364,11 @@ async function pickNew(skipRow) {
 function showPick(p) {
   render(() => {
     header();
-    puzzleBlock(p, candidateImg, "RANDOM PICK", C.accent);
+    const label = p.retry ? "SECOND CHANCE · FAILED BEFORE" : (loadSettings().mode === "next" ? "NEXT UP" : "RANDOM PICK");
+    puzzleBlock(p, candidateImg, label, p.retry ? C.red : C.accent);
+    if (p.retry) { text("No unsolved puzzles left – here's one you failed before.", { height: 26, font: Font.systemFont(13), center: true }); spacer(8); }
     button("▶︎  Play in SudokuPad", () => startPuzzle(p, candidateImg), { bg: C.accent, fg: C.dark, dismiss: true });
-    button("🎲  Pick another", () => pickNew(p.row));
+    button(p.retry ? "🎲  Pick another failed one" : "🎲  Pick another", () => pickNew(p.row));
     settingsButton();
     closeButton();
   });

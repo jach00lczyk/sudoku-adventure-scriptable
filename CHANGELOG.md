@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 – 2026-12-06
+
+- **Second chance:** when no unsolved puzzles are left, the app offers puzzles you failed before. Solving one clears its *Failed* mark.
+- In-order mode now labels the card “Next up”.
+- Requires updating both the Scriptable script and the Apps Script.
+
 ## 1.0.0 – 2026-12-06
 
 First public release.

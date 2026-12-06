@@ -1,5 +1,5 @@
 {
-  "client": "1.0.0",
-  "server": "1.0.0",
-  "notes": "First public release."
+  "client": "1.1.0",
+  "server": "1.1.0",
+  "notes": "When no unsolved puzzles are left, puzzles you failed before come back for a second chance. Update the Apps Script too (see README → Updating)."
 }

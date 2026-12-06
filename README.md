@@ -11,7 +11,8 @@ It picks a random puzzle you haven't done yet, opens it in **SudokuPad**, and wh
 
 - 🎲 **Random pick** from your unsolved puzzles, or go through them in order.
 - 🖼 **Puzzle card** with the video thumbnail, title, setter and constraints.
-- ✓ / ✕ **Log the result** to your sheet in one tap. Failed puzzles are never picked again.
+- ✓ / ✕ **Log the result** to your sheet in one tap. Failed puzzles are skipped until you've done everything else.
+- 🔁 **Second chance:** when no unsolved puzzles are left, the app brings back the ones you failed.
 - ⏱ **Optional solve time.** The app suggests the time since you tapped *Play* and writes it to the *Time* column.
 - 📺 **Solution video** link after a failed attempt.
 - 🔎 **Constraints Filter** support: only pick puzzles that match the filter in your sheet.
@@ -92,6 +93,7 @@ Use *Open URLs*, not Scriptable's *Run Script* action. *Run Script* waits for th
 2. **Play:** the puzzle opens in SudokuPad. The app remembers it as *in progress*.
 3. **Come back:** run the app again (widget, shortcut or Scriptable). You'll see the puzzle with **✓ Solved**, **✕ Failed**, **Keep playing**, **Watch the solution** and **Skip**.
 4. **Saved:** after a short *Saving…* screen you get a confirmation, then **Pick the next one** or **Close**.
+5. **Second chance:** once every puzzle is solved or failed, the app picks from your failed ones. Solving one switches it from *Failed* to *Solved*.
 
 ## Settings
 

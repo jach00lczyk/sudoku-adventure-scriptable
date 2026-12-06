@@ -9,7 +9,7 @@
 
 /** @OnlyCurrentDoc */  // the script can only access the spreadsheet it is attached to
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const SHEET_NAME = 'Sudoku Adventure Puzzles';
 
 // Columns are found by their header text (row 1), so their order does not matter.
@@ -80,10 +80,18 @@ function info_() {
   return { stats: stats_(rows), hasFailed: !!cols.failed, hasTime: !!cols.time };
 }
 
-/** p.mode = 'random' | 'next'; p.exclude = row to skip; p.after = row to continue after; p.filter = '1' */
+/**
+ * p.mode = 'random' | 'next'; p.exclude = row to skip; p.after = row to continue after; p.filter = '1'
+ * When no unsolved puzzles are left, previously failed ones are offered again (retry: true).
+ */
 function next_(p) {
   const { rows, cols } = read_();
   let pool = rows.filter((r) => !r.solved && !r.failed);
+  let retry = false;
+  if (!pool.length) {
+    pool = rows.filter((r) => r.failed && !r.solved);
+    retry = pool.length > 0;
+  }
 
   if (p.filter === '1' && cols.filter) {
     const matched = pool.filter((r) => r.filter);   // "Filter Match" column (Constraints Filter tab)
@@ -103,7 +111,7 @@ function next_(p) {
   } else {
     pick = pool[Math.floor(Math.random() * pool.length)];
   }
-  return Object.assign(base, { puzzle: pick });
+  return Object.assign(base, { puzzle: pick, retry });
 }
 
 /** p.url = puzzle link; p.result = 'solved' | 'failed'; p.time = '0:23:10' (optional) */
