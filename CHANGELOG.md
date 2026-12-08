@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 – 2026-12-08
+
+- **Reverse order:** new *Puzzle order* option that goes through the puzzles from the newest (highest number) down.
+- Requires updating both the Scriptable script and the Apps Script.
+
 ## 1.1.0 – 2026-12-06
 
 - **Second chance:** when no unsolved puzzles are left, the app offers puzzles you failed before. Solving one clears its *Failed* mark.

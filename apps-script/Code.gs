@@ -9,7 +9,7 @@
 
 /** @OnlyCurrentDoc */  // the script can only access the spreadsheet it is attached to
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const SHEET_NAME = 'Sudoku Adventure Puzzles';
 
 // Columns are found by their header text (row 1), so their order does not matter.
@@ -81,7 +81,8 @@ function info_() {
 }
 
 /**
- * p.mode = 'random' | 'next'; p.exclude = row to skip; p.after = row to continue after; p.filter = '1'
+ * p.mode = 'random' | 'next' (ascending) | 'prev' (descending); p.exclude = row to skip (random);
+ * p.after = row to continue from (next: the one after it, prev: the one before it); p.filter = '1'
  * When no unsolved puzzles are left, previously failed ones are offered again (retry: true).
  */
 function next_(p) {
@@ -108,6 +109,11 @@ function next_(p) {
     const doneRows = rows.filter((r) => r.solved || r.failed).map((r) => r.row);
     const after = p.after ? Number(p.after) : (doneRows.length ? Math.max.apply(null, doneRows) : 0);
     pick = pool.find((r) => r.row > after) || pool[0];   // wraps around at the end
+  } else if (p.mode === 'prev') {
+    // Newest first: the highest unsolved row, or the one before p.after when skipping
+    const before = p.after ? Number(p.after) : Infinity;
+    const desc = pool.slice().sort((a, b) => b.row - a.row);
+    pick = desc.find((r) => r.row < before) || desc[0];   // wraps around at the start
   } else {
     pick = pool[Math.floor(Math.random() * pool.length)];
   }

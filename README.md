@@ -9,7 +9,7 @@ It picks a random puzzle you haven't done yet, opens it in **SudokuPad**, and wh
 
 ## Features
 
-- 🎲 **Random pick** from your unsolved puzzles, or go through them in order.
+- 🎲 **Random pick** from your unsolved puzzles, or go through them in order – oldest first or newest first.
 - 🖼 **Puzzle card** with the video thumbnail, title, setter and constraints.
 - ✓ / ✕ **Log the result** to your sheet in one tap. Failed puzzles are skipped until you've done everything else.
 - 🔁 **Second chance:** when no unsolved puzzles are left, the app brings back the ones you failed.
@@ -100,7 +100,7 @@ Use *Open URLs*, not Scriptable's *Run Script* action. *Run Script* waits for th
 | Setting | What it does |
 |---|---|
 | Ask for solve time | When marking a puzzle as solved, ask for the time (pre-filled with the time since you tapped *Play*) and save it to the *Time* column. |
-| Puzzle order | **Random**, or **In order** (the next unsolved puzzle after the last one you did). |
+| Puzzle order | **Random**, **In order** (the next unsolved puzzle after the last one you did), or **Reverse order** (newest first: the highest-numbered unsolved puzzle). |
 | Only Constraints Filter matches | Only pick puzzles that match the *Constraints Filter* tab of your sheet. If nothing matches, any puzzle can be picked. |
 | Thumbnails | Show the puzzle video's YouTube thumbnail. |
 | Update notifications | Look for a new version on GitHub once a day. Turn it off if you'd rather update manually. |

@@ -9,7 +9,7 @@
 // Setup guide, updates and help: https://github.com/jach00lczyk/sudoku-adventure-scriptable
 // You don't need to edit anything in this file – run it and follow the setup.
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const REPO = "jach00lczyk/sudoku-adventure-scriptable";
 const BRANCH = "main";
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
@@ -36,7 +36,7 @@ const KC_TOKEN = "sudoku-adventure.token";
 
 const DEFAULT_SETTINGS = {
   askTime: false,       // ask for solve time when marking a puzzle as solved
-  mode: "random",       // "random" | "next" (in puzzle order)
+  mode: "random",       // "random" | "next" (in puzzle order) | "prev" (reverse order, newest first)
   useFilter: false,     // only puzzles matching the sheet's Constraints Filter
   thumbnails: true,     // YouTube thumbnail of the puzzle video
   updateCheck: true,    // look for a new version on GitHub once a day
@@ -364,7 +364,7 @@ async function pickNew(skipRow) {
 function showPick(p) {
   render(() => {
     header();
-    const label = p.retry ? "SECOND CHANCE · FAILED BEFORE" : (loadSettings().mode === "next" ? "NEXT UP" : "RANDOM PICK");
+    const label = p.retry ? "SECOND CHANCE · FAILED BEFORE" : (loadSettings().mode === "random" ? "RANDOM PICK" : "NEXT UP");
     puzzleBlock(p, candidateImg, label, p.retry ? C.red : C.accent);
     if (p.retry) { text("No unsolved puzzles left – here's one you failed before.", { height: 26, font: Font.systemFont(13), center: true }); spacer(8); }
     button("▶︎  Play in SudokuPad", () => startPuzzle(p, candidateImg), { bg: C.accent, fg: C.dark, dismiss: true });
@@ -467,7 +467,7 @@ function showSettings() {
     text("Settings", { height: 44, font: Font.boldSystemFont(26), color: C.text });
     spacer(8);
     settingRow("Ask for solve time", s.askTime ? "On" : "Off", () => { updateSettings({ askTime: !s.askTime }); showSettings(); });
-    settingRow("Puzzle order", s.mode === "random" ? "Random" : "In order", () => { updateSettings({ mode: s.mode === "random" ? "next" : "random" }); showSettings(); });
+    settingRow("Puzzle order", MODE_LABELS[s.mode] || MODE_LABELS.random, cycleOrder);
     settingRow("Only Constraints Filter matches", s.useFilter ? "On" : "Off", () => { updateSettings({ useFilter: !s.useFilter }); showSettings(); });
     settingRow("Thumbnails", s.thumbnails ? "On" : "Off", () => { updateSettings({ thumbnails: !s.thumbnails }); showSettings(); });
     settingRow("Update notifications", s.updateCheck ? "On" : "Off", () => { updateSettings({ updateCheck: !s.updateCheck }); showSettings(); });
@@ -480,6 +480,25 @@ function showSettings() {
     spacer(10);
     button("Done", home, { bg: C.accent, fg: C.dark });
   });
+}
+
+const MODE_LABELS = { random: "Random", next: "In order", prev: "Reverse order" };
+const MODE_CYCLE = { random: "next", next: "prev", prev: "random" };
+
+async function cycleOrder() {
+  const mode = MODE_CYCLE[loadSettings().mode] || "next";
+  const server = loadState().serverVersion;
+  if (mode === "prev" && server && newer("1.2.0", server)) {   // older Apps Script treats "prev" as random
+    const a = new Alert();
+    a.title = "Update your Apps Script";
+    a.message = `Reverse order needs Apps Script v1.2.0 or newer (yours is v${server}). See “Updating” in the README.`;
+    a.addAction("Open README"); a.addCancelAction("Skip");
+    if ((await a.present()) === 0) Safari.open(`https://github.com/${REPO}#updating`);
+    updateSettings({ mode: "random" });
+    return showSettings();
+  }
+  updateSettings({ mode });
+  showSettings();
 }
 
 async function addFailedFromSettings() {
